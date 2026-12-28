@@ -32,3 +32,4 @@ First public release, accompanying the manuscript as submitted.
 * `analysis/make_figures.py` sets `SOURCE_DATE_EPOCH`, so rebuilding PDF figures on the same machine gives identical files (their content is unchanged; only embedded timestamps differ from the earlier files). Across machines the bytes still depend on the installed fonts.
 * `CITATION.cff` and `.zenodo.json` completed (abstract, references, data-archive DOI, submitted status, licence identifiers).
 * `figures/assets/sample_provenance.json`: the membership note now records that 5 of the 42 example images also occur in a TRAIN500 draw (checked against the manifests).
+* README: logos of the authors' institutions at the top and an Authors section, as in the authors' other repositories; Barcelona Supercomputing Center added to the second author's affiliation in `CITATION.cff` and `.zenodo.json`, as in the article.

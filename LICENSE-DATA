@@ -20,3 +20,7 @@ The MedMNIST archives themselves are not redistributed here.
 data/medmnist_info.json is transcribed from medmnist/info.py of the MedMNIST code
 (https://github.com/MedMNIST/MedMNIST), which is licensed under the Apache License 2.0.
 data/medmnist_sources.bib reproduces the citation list published by the MedMNIST team.
+
+figures/logos_affiliations.jpg shows the logos of the authors' institutions (TecnoCampus,
+Universitat Pompeu Fabra, BCN MedTech, Barcelona Supercomputing Center, ICREA). The logos
+belong to those institutions and are not licensed under CC BY 4.0.

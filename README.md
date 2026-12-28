@@ -1,3 +1,5 @@
+<p align="center"><img src="figures/logos_affiliations.jpg" width="760" alt="TecnoCampus, Universitat Pompeu Fabra, BCN MedTech, Barcelona Supercomputing Center, ICREA"></p>
+
 # Quantum image representations for biomedical classification
 
 [![verify](https://github.com/qmlxevi/qml-image-encodings-medmnist/actions/workflows/tests.yml/badge.svg)](https://github.com/qmlxevi/qml-image-encodings-medmnist/actions/workflows/tests.yml)
@@ -85,7 +87,7 @@ File timestamps are not cryptographic evidence; the hashes recorded in every run
 ├── artifacts/                frozen outputs: manifests, freeze record, checkpoints, per-image predictions (do not edit)
 ├── results/                  tidy tables rebuilt from artifacts/ (every number in the paper)
 ├── analysis/                 torch-free scripts: results, bootstrap, readout diagnostics, ring checks, figures, SI tables
-├── figures/                  paper/ and supplementary/ (PDF + PNG), assets/ (42 MedMNIST examples), extra/
+├── figures/                  paper/ and supplementary/ (PDF + PNG), assets/ (42 MedMNIST examples), extra/, institutional logos
 ├── supplementary/            Supplementary Information (PDF + LaTeX source + generated tables)
 ├── docs/                     concepts, protocol, interpretability, reproduction, paper map, release checklist
 ├── provenance/               timeline, pre-freeze PneumoniaMNIST summary, the confirmation patch
@@ -119,10 +121,16 @@ Please cite the article and this archive (concept DOI [10.5281/zenodo.XXXXXXX](h
 
 * **Code** (`src/`, `scripts/`, `analysis/`, `tools/`, `tests/` and the scripts in `provenance/`): MIT, see [`LICENSE`](LICENSE).
 * **Results, predictions, checkpoints, figures and documents:** CC BY 4.0, see [`LICENSE-DATA`](LICENSE-DATA).
-* **Third-party material:** the 42 example images in `figures/assets/samples/` are MedMNIST v2 training images (CC BY 4.0); `data/medmnist_info.json` is transcribed from the MedMNIST code (Apache-2.0). Details in `LICENSE-DATA`.
+* **Third-party material:** the 42 example images in `figures/assets/samples/` are MedMNIST v2 training images (CC BY 4.0); `data/medmnist_info.json` is transcribed from the MedMNIST code (Apache-2.0); the institutional logos in `figures/logos_affiliations.jpg` belong to their institutions and are not covered by CC BY 4.0. Details in `LICENSE-DATA`.
+
+## Authors
+
+- **Xavier Font Aragonès** (corresponding author) — BCN MedTech, Department of Engineering, Universitat
+  Pompeu Fabra, Barcelona; Parc Tecnològic TecnoCampus Mataró-Maresme, Universitat Pompeu Fabra,
+  Mataró, Spain · font@tecnocampus.cat
+- **Miguel A. González Ballester** — BCN MedTech, Department of Engineering, Universitat Pompeu
+  Fabra; Barcelona Supercomputing Center; ICREA, Barcelona, Spain · ma.gonzalez@upf.edu
 
 ## How this repository was prepared
 
 The experiment code in `src/` and `scripts/` is unchanged from the run that produced the results. The analysis layer, figures, tests, tools and documentation were written afterwards with help from a large language model (Claude, Anthropic); the authors checked them against the frozen outputs. `collect_results.py` reproduces the pipeline's own summaries before writing anything, and `tests/test_paper_values.py` compares the numbers printed in the manuscript with the rebuilt values.
-
-Contact: Xavier Font Aragonès, BCN MedTech, Universitat Pompeu Fabra · font@tecnocampus.cat
