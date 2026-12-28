@@ -1,7 +1,7 @@
 # Convenience targets (Linux/macOS). On Windows, run the commands shown in README.md directly.
 PY ?= python
 
-.PHONY: verify check results figures si ring ring-all test all
+.PHONY: verify check results figures si ring ring-all test compare all
 
 ## verify: fastest complete check of the release (checksums + all tests), about one minute
 verify: check test
@@ -35,6 +35,9 @@ ring-all:
 test:
 	$(PY) -m pytest -q
 
-## all: rebuild everything, then confirm the rebuild is byte-identical to the release
-all: check results figures test
-	git diff --stat --exit-code -- results/ supplementary/tables/ && echo "rebuild is byte-identical"
+## compare: rebuilt tables equal the released ones (bytes, or 1e-12 for least-squares round-off)
+compare:
+	$(PY) tools/compare_results.py
+
+## all: check the release, rebuild everything, then compare the rebuild with the release
+all: check test results figures compare

@@ -12,31 +12,31 @@ permissions:
 
 jobs:
   verify-release:
-    name: Frozen evidence and byte-identical rebuild (pinned environment)
+    name: Frozen evidence and rebuild of every table (pinned environment)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
       - run: pip install -r environment/requirements-analysis-verified.txt
       - name: Frozen files match CHECKSUMS.sha256 (manifests, freeze record, checkpoints, predictions)
         run: python tools/verify_checksums.py
+      - name: Tests on the released files
+        run: pytest -q
       - name: Rebuild every table from the per-image predictions (incl. the 24 paired bootstraps)
         run: python analysis/collect_results.py
       - name: Readout recovery and training curves
         run: python analysis/interpretability.py
       - name: Supplementary tables
         run: python analysis/make_si_tables.py
-      - name: Rebuilt tables are byte-identical to the released ones
-        run: git diff --exit-code -- results/ supplementary/tables/
+      - name: Rebuilt tables equal the released ones (byte-identical, or within 1e-12 for least-squares round-off)
+        run: python tools/compare_results.py
       - name: Exact circuit identities, including the trained angles of all 150 models
         run: python analysis/verify_ring_routing.py --all-repeats
       - name: Figures (TikZ figures need pdflatex and are skipped here)
         run: python analysis/make_figures.py
-      - name: Tests
-        run: pytest -q
 
   latest-versions:
     name: Analysis layer with current library versions
@@ -46,8 +46,8 @@ jobs:
       matrix:
         python-version: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -64,8 +64,8 @@ jobs:
     name: Training code with PennyLane 0.45 and PyTorch (synthetic data)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip

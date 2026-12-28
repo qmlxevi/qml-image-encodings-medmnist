@@ -7,16 +7,16 @@ There are two levels of reproduction. Level 1 checks every reported number from 
 ```bash
 pip install -r requirements-analysis.txt
 python tools/verify_checksums.py          # frozen files and released tables match CHECKSUMS.sha256
+pytest -q                                 # tests on the released files (run them before rebuilding)
 python analysis/collect_results.py        # rebuilds results/; asserts agreement with the pipeline summaries (~7 min)
 python analysis/interpretability.py       # readout recovery, training curves
 python analysis/make_si_tables.py         # supplementary/tables/*.tex
 python analysis/verify_ring_routing.py    # exact circuit identities (NumPy only; add --all-repeats for all 150 models)
 python analysis/make_figures.py           # all figures (pdflatex needed for Fig. 3 and Fig. S2)
-python tools/verify_checksums.py          # the rebuilt tables are identical to the released ones
-pytest -q
+python tools/compare_results.py           # rebuilt tables equal the released ones (bytes, or 1e-12 for round-off)
 ```
 
-On Linux or macOS, `make all` runs the same sequence. With the versions in [`environment/requirements-analysis-verified.txt`](../environment/requirements-analysis-verified.txt), `results/`, `supplementary/tables/` and every figure (PNG and PDF) are rebuilt byte-identically.
+On Linux or macOS, `make all` runs the same sequence. The rebuilt `results/` and `supplementary/tables/` are byte-identical to the released files, except the readout-recovery values (`results/readout_recovered_*.csv`, `results/readouts_pathmnist.npz`): they come from small least-squares solves whose last digits depend on the CPU and BLAS build, and typically differ by about 1e-14. `tools/compare_results.py` accepts differences up to 1e-12 and reports them. Without Git (for example, from the Zenodo archive), copy `results/` and `supplementary/tables/` before rebuilding and pass that folder with `--released`. Rebuilt figures have the same content; their exact bytes depend on the installed fonts (the style asks for Liberation Sans, then DejaVu Sans).
 
 | Output | Rebuilt from | Used in |
 |---|---|---|

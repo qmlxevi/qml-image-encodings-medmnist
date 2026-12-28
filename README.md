@@ -24,10 +24,10 @@ pip install -r requirements-analysis.txt
 python tools/verify_checksums.py         # 1. every frozen file is byte-identical to the release (SHA-256)
 pytest -q                                # 2. freeze, provenance and paper-value tests (about one minute)
 python analysis/collect_results.py       # 3. rebuild every table from the per-image predictions (~7 min)
-python tools/verify_checksums.py         # 4. the rebuilt tables are identical to the released ones
+python tools/compare_results.py          # 4. the rebuilt tables equal the released ones
 ```
 
-Step 4 is byte-identical with the versions in [environment/requirements-analysis-verified.txt](environment/requirements-analysis-verified.txt); with other library versions any difference is floating-point round-off, and step 3 itself asserts agreement with the pipeline's own outputs to 10⁻¹².
+Step 4 finds every table byte-identical except the three readout-recovery files, whose values come from small least-squares solves and can differ in the last digits (about 10⁻¹⁴) from one CPU to another; the tool accepts differences up to 10⁻¹². Every reported value is unaffected, and step 3 itself asserts agreement with the pipeline's own outputs to 10⁻¹².
 
 What these steps establish:
 
@@ -98,7 +98,7 @@ File timestamps are not cryptographic evidence; the hashes recorded in every run
 
 ## Reproduction
 
-* **Level 1 – check every reported number** (minutes, no images): the commands above, or `make verify` / `make all`. With the versions in [environment/requirements-analysis-verified.txt](environment/requirements-analysis-verified.txt) the rebuild of `results/`, the SI tables and all figures is byte-identical.
+* **Level 1 – check every reported number** (minutes, no images): the commands above, or `make verify` / `make all`. The rebuild of `results/` and the SI tables reproduces the released files exactly, apart from floating-point round-off in the readout-recovery values (step 4 above).
 * **Level 2 – re-run the experiment** (about a day of CPU time): needs MedMNIST v2 (`medmnist==3.0.2` downloads it), PennyLane 0.45 with `lightning.qubit`, and PyTorch (`requirements.txt`). On one workstation CPU the 150 quantum fits logged about 12 hours of training time. Step-by-step commands, and what must *not* be re-run over the frozen files, are in [docs/reproduce.md](docs/reproduce.md).
 
 ## Documentation
