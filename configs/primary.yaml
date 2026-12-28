@@ -1,0 +1,110 @@
+project:
+  name: medmnist_qimage_vs_pca_vqc
+  seed: 20270924
+  data_root: data/medmnist
+  manifests_root: artifacts/manifests
+  runs_root: artifacts/runs
+  freeze_file: artifacts/protocol_freeze.json
+
+datasets:
+  - pneumoniamnist
+  - octmnist
+  - bloodmnist
+  - tissuemnist
+  - pathmnist
+  - organamnist
+
+sampling:
+  n_train: 500
+  n_val: 250
+  n_test: 250
+  n_repeats: 5
+  balanced: true
+  # TRAIN is sampled only from official train, VAL only from official val,
+  # and TEST only from official test. TEST is sampled once and then locked.
+  official_split_only: true
+
+image:
+  grayscale_mode: luminance
+  normalize_pixels: true
+  qimage_pad_to: 32
+
+representations:
+  qpie:
+    enabled: true
+    kind: state
+    expected_qubits: 10
+  frqi:
+    enabled: true
+    kind: state
+    expected_qubits: 11
+  pca16_amp:
+    enabled: true
+    kind: state
+    pca_components: 16
+    expected_qubits: 4
+  pca32_amp:
+    enabled: true
+    kind: state
+    pca_components: 32
+    expected_qubits: 5
+  pca8_angle:
+    enabled: true
+    kind: angle
+    pca_components: 8
+    expected_qubits: 8
+    angle_scale: tanh_pi_over_3
+
+ansatz:
+  # Primary matched-capacity ansatz.
+  ryrz_ring:
+    enabled: true
+    layers_by_qubits:
+      "4": 6
+      "5": 5
+      "8": 3
+      "10": 2
+      "11": 2
+
+  # Architecture-sensitivity ansatz. Disabled until the primary grid is stable.
+  strong:
+    enabled: false
+    layers_by_qubits:
+      "4": 4
+      "5": 3
+      "8": 2
+      "10": 2
+      "11": 1
+
+quantum:
+  device: lightning.qubit
+  diff_method: adjoint
+  n_readout: 4
+  shots: null
+  batch_mode: auto
+
+training:
+  batch_size: 32
+  max_epochs: 200
+  learning_rate: 0.01
+  weight_decay: 0.0
+  patience: 15
+  min_delta: 0.0001
+  monitor: macro_auc
+
+confirmation:
+  # Must remain false during development.
+  enabled: false
+  bootstrap_reps: 2000
+  equivalence_margin_auc: 0.02
+
+resource_audit:
+  target_gate_set:
+    - RX
+    - RY
+    - RZ
+    - CNOT
+    - Hadamard
+    - PauliX
+    - GlobalPhase
+  decompose_state_preparation: true

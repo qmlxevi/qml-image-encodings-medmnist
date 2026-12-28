@@ -1,0 +1,13 @@
+{
+  "best_params": {
+    "C": 1.0
+  },
+  "best_val_monitor": 0.9475252245694624,
+  "elapsed_train_seconds": 0.03409619999001734,
+  "val_metrics": {
+    "accuracy": 0.66,
+    "balanced_accuracy": 0.6600790513833993,
+    "macro_auc": 0.9475252245694624,
+    "macro_f1": 0.6520062546506199
+  }
+}

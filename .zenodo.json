@@ -1,0 +1,42 @@
+{
+  "upload_type": "software",
+  "title": "Quantum image representations for biomedical classification: code, frozen outputs and supplementary material",
+  "description": "<p>Code, frozen run outputs, reproducible result tables, figures and Supplementary Information for the article <em>Quantum image representations for biomedical classification: a controlled six-task benchmark of discrimination and resource requirements</em> (X. Font Aragonès and M. A. González Ballester; submitted to the International Journal of Computer Assisted Radiology and Surgery, CARS 2027).</p><p>Five quantum image representations (PCA16/PCA32-amplitude, PCA8-angle, QPIE-style, FRQI) feed one shared variational circuit family and are evaluated on six MedMNIST tasks with five paired development repetitions and one locked 250-image test set per task, against three classical controls.</p><p>The archive contains: the sampling manifests of every development and test draw; the SHA-256 protocol freeze; every quantum checkpoint (circuit angles and linear head); per-epoch histories; per-image validation and locked-test predictions of all 150 quantum and 90 classical models; scripts that rebuild every reported number and figure from these outputs without MedMNIST images, PyTorch or PennyLane; exact-simulation checks of the circuit identities; integrity tests; and SHA-256 checksums of all frozen files. MedMNIST images are not redistributed; the code downloads them.</p><p>Code: MIT licence. Results, predictions, figures and documents: CC BY 4.0 (see LICENSE-DATA).</p>",
+  "creators": [
+    {
+      "name": "Font Aragonès, Xavier",
+      "affiliation": "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; TecnoCampus Mataró-Maresme"
+    },
+    {
+      "name": "González Ballester, Miguel A.",
+      "affiliation": "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; ICREA"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "quantum machine learning",
+    "quantum image representation",
+    "variational quantum classifier",
+    "MedMNIST",
+    "biomedical image classification",
+    "benchmarking",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1038/s41597-022-01721-8",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.10519652",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ],
+  "notes": "This work is part of the María de Maeztu Units of Excellence Programme (CEX2021-001195-M), funded by MICIU/AEI/10.13039/501100011033."
+}

@@ -1,0 +1,19 @@
+{
+  "ansatz": "ryrz_ring",
+  "config_hash": "c2679768a9a03382a0e17c85cb3f6018329cac2a839b41181130481ea67c4a5e",
+  "dataset": "tissuemnist",
+  "input_kind": "state",
+  "layers": 5,
+  "manifest_sha256": "ca52d6fc33daaec16b2db4c1fd12d670308d928abd9ac4e9c0a04fefcabf10cf",
+  "n_classes": 8,
+  "n_qubits": 5,
+  "parameter_counts": {
+    "classical_head_trainable": 40,
+    "quantum_trainable": 50,
+    "total_trainable": 90
+  },
+  "repeat": 0,
+  "representation": "pca32_amp",
+  "seed": 3842056340,
+  "test_was_accessed": true
+}

@@ -1,0 +1,25 @@
+# MedMNIST archives are downloaded, not committed
+data/medmnist/
+*.npz.tmp
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+# fitted models: classical best_model.joblib (~87 MB) and quantum representation.joblib (PCA/scaler);
+# deterministic and regenerable (scripts/01, scripts/07). See docs/release_checklist.md before changing this.
+*.joblib
+# LaTeX by-products
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

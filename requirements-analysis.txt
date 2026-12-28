@@ -1,0 +1,9 @@
+# Enough to rebuild results/, figures/ and run the tests from the released artifacts.
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+matplotlib>=3.9
+PyYAML>=6.0
+joblib>=1.4
+pytest>=8

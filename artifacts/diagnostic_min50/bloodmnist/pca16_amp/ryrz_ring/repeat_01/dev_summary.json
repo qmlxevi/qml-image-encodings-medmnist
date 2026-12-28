@@ -1,0 +1,11 @@
+{
+  "best_epoch": 40,
+  "best_val_monitor": 0.8020362841992781,
+  "elapsed_train_seconds": 150.92256249999627,
+  "val_metrics": {
+    "accuracy": 0.452,
+    "balanced_accuracy": 0.453125,
+    "macro_auc": 0.8020362841992781,
+    "macro_f1": 0.4313990112184818
+  }
+}

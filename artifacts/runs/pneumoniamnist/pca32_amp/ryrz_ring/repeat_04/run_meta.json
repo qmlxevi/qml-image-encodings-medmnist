@@ -1,0 +1,19 @@
+{
+  "ansatz": "ryrz_ring",
+  "config_hash": "d7ad820df75f75ba3a620d8b94a1be4868abc6051eb173d75eac720c5861852c",
+  "dataset": "pneumoniamnist",
+  "input_kind": "state",
+  "layers": 5,
+  "manifest_sha256": "239cf65bf7590633df2c771d9a69a96f7157ef7f8f8adaaad4675a372896c771",
+  "n_classes": 2,
+  "n_qubits": 5,
+  "parameter_counts": {
+    "classical_head_trainable": 10,
+    "quantum_trainable": 50,
+    "total_trainable": 60
+  },
+  "repeat": 4,
+  "representation": "pca32_amp",
+  "seed": 1839544971,
+  "test_was_accessed": false
+}

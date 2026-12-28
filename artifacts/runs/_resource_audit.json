@@ -1,0 +1,147 @@
+[
+  {
+    "ansatz": "ryrz_ring",
+    "input_kind": "state",
+    "layers": 2,
+    "n_qubits": 10,
+    "representation": "qpie",
+    "state_preparation": {
+      "gate_types": {
+        "CNOT": 1022,
+        "RY": 1023
+      },
+      "logical_gates_after_template_decomposition": 2045,
+      "method": "MottonenStatePreparation-reference",
+      "note": "Generic exact state-preparation reference, not a claim that this is the optimal specialized loader for QPIE/FRQI. Simulator StatePrep timing must not be interpreted as hardware loading cost."
+    },
+    "trainable_circuit": {
+      "depth": 24,
+      "gate_sizes": {
+        "1": 40,
+        "2": 20
+      },
+      "gate_types": {
+        "CNOT": 20,
+        "RY": 20,
+        "RZ": 20
+      },
+      "num_gates": 60
+    }
+  },
+  {
+    "ansatz": "ryrz_ring",
+    "input_kind": "state",
+    "layers": 2,
+    "n_qubits": 11,
+    "representation": "frqi",
+    "state_preparation": {
+      "gate_types": {
+        "CNOT": 2046,
+        "RY": 21
+      },
+      "logical_gates_after_template_decomposition": 2067,
+      "method": "MottonenStatePreparation-reference",
+      "note": "Generic exact state-preparation reference, not a claim that this is the optimal specialized loader for QPIE/FRQI. Simulator StatePrep timing must not be interpreted as hardware loading cost."
+    },
+    "trainable_circuit": {
+      "depth": 26,
+      "gate_sizes": {
+        "1": 44,
+        "2": 22
+      },
+      "gate_types": {
+        "CNOT": 22,
+        "RY": 22,
+        "RZ": 22
+      },
+      "num_gates": 66
+    }
+  },
+  {
+    "ansatz": "ryrz_ring",
+    "input_kind": "state",
+    "layers": 6,
+    "n_qubits": 4,
+    "representation": "pca16_amp",
+    "state_preparation": {
+      "gate_types": {
+        "CNOT": 28,
+        "GlobalPhase": 1,
+        "RY": 15,
+        "RZ": 1
+      },
+      "logical_gates_after_template_decomposition": 45,
+      "method": "MottonenStatePreparation-reference",
+      "note": "Generic exact state-preparation reference, not a claim that this is the optimal specialized loader for QPIE/FRQI. Simulator StatePrep timing must not be interpreted as hardware loading cost."
+    },
+    "trainable_circuit": {
+      "depth": 36,
+      "gate_sizes": {
+        "1": 48,
+        "2": 24
+      },
+      "gate_types": {
+        "CNOT": 24,
+        "RY": 24,
+        "RZ": 24
+      },
+      "num_gates": 72
+    }
+  },
+  {
+    "ansatz": "ryrz_ring",
+    "input_kind": "state",
+    "layers": 5,
+    "n_qubits": 5,
+    "representation": "pca32_amp",
+    "state_preparation": {
+      "gate_types": {
+        "CNOT": 60,
+        "GlobalPhase": 1,
+        "RY": 31,
+        "RZ": 31
+      },
+      "logical_gates_after_template_decomposition": 123,
+      "method": "MottonenStatePreparation-reference",
+      "note": "Generic exact state-preparation reference, not a claim that this is the optimal specialized loader for QPIE/FRQI. Simulator StatePrep timing must not be interpreted as hardware loading cost."
+    },
+    "trainable_circuit": {
+      "depth": 35,
+      "gate_sizes": {
+        "1": 50,
+        "2": 25
+      },
+      "gate_types": {
+        "CNOT": 25,
+        "RY": 25,
+        "RZ": 25
+      },
+      "num_gates": 75
+    }
+  },
+  {
+    "ansatz": "ryrz_ring",
+    "input_kind": "angle",
+    "layers": 3,
+    "n_qubits": 8,
+    "representation": "pca8_angle",
+    "state_preparation": {
+      "logical_gates": 8,
+      "method": "AngleEmbedding-RY",
+      "note": "Exact logical count; hardware decomposition depends on backend."
+    },
+    "trainable_circuit": {
+      "depth": 30,
+      "gate_sizes": {
+        "1": 48,
+        "2": 24
+      },
+      "gate_types": {
+        "CNOT": 24,
+        "RY": 24,
+        "RZ": 24
+      },
+      "num_gates": 72
+    }
+  }
+]

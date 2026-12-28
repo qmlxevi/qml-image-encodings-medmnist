@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the article and this archive."
+type: software
+title: "Quantum image representations for biomedical classification: code, frozen outputs and supplementary material"
+abstract: >-
+  Code, frozen run outputs (manifests, SHA-256 protocol freeze, checkpoints, per-image validation and
+  locked-test predictions of 150 quantum and 90 classical models), reproducible result tables, figures
+  and Supplementary Information for a controlled six-task MedMNIST benchmark of five quantum image
+  representations (PCA16/PCA32-amplitude, PCA8-angle, QPIE-style, FRQI) under one shared variational
+  circuit family.
+version: 1.0.0
+date-released: 2026-12-28
+license: MIT          # code; results, predictions, figures and documents are CC-BY-4.0 (see LICENSE-DATA)
+repository-code: "https://github.com/qmlxevi/qml-image-encodings-medmnist"
+# doi: "10.5281/zenodo.XXXXXXX"   # Zenodo concept DOI; set by tools/set_release_identifiers.py after the first release
+authors:
+  - family-names: "Font Aragonès"
+    given-names: "Xavier"
+    affiliation: "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; TecnoCampus Mataró-Maresme"
+    email: "font@tecnocampus.cat"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "González Ballester"
+    given-names: "Miguel A."
+    affiliation: "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; ICREA"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+keywords:
+  - quantum machine learning
+  - quantum image representation
+  - variational quantum classifier
+  - MedMNIST
+  - biomedical image classification
+  - benchmarking
+  - reproducibility
+references:
+  - type: article
+    title: "MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification"
+    authors:
+      - family-names: "Yang"
+        given-names: "Jiancheng"
+      - name: "et al."
+    journal: "Scientific Data"
+    volume: 10
+    start: 41
+    year: 2023
+    doi: "10.1038/s41597-022-01721-8"
+  - type: data
+    title: "MedMNIST v2 (MedMNIST+) data archive"
+    authors:
+      - name: "MedMNIST team"
+    doi: "10.5281/zenodo.10519652"
+    license: CC-BY-4.0
+preferred-citation:
+  type: article
+  status: submitted
+  authors:
+    - family-names: "Font Aragonès"
+      given-names: "Xavier"
+    - family-names: "González Ballester"
+      given-names: "Miguel A."
+  title: "Quantum image representations for biomedical classification: a controlled six-task benchmark of discrimination and resource requirements"
+  journal: "International Journal of Computer Assisted Radiology and Surgery"
+  notes: "Submitted (CARS 2027). Add volume, pages, year and DOI on publication."

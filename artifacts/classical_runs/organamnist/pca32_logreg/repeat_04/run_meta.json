@@ -1,0 +1,15 @@
+{
+  "classical_config_hash": "a0f4777a8a4b418cbab502c62266ba9f3829fb92ade82028cb154bd9b153deba",
+  "dataset": "organamnist",
+  "manifest_sha256": "f7dbd5d02e01c633be341edeee6594d9a949f9671d72ec4b459daec5b017fa0a",
+  "model": "pca32_logreg",
+  "n_train": 500,
+  "n_val": 250,
+  "pca_fitted_on": "TRAIN_ONLY",
+  "quantum_base_config_hash": "c2679768a9a03382a0e17c85cb3f6018329cac2a839b41181130481ea67c4a5e",
+  "repeat": 4,
+  "representation": "pca32",
+  "scaler_fitted_on": "TRAIN_ONLY",
+  "seed": 2636008235,
+  "test_was_accessed": true
+}

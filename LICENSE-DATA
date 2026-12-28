@@ -1,0 +1,22 @@
+Results, predictions, figures and supplementary text
+=====================================================
+
+The contents of artifacts/, results/, figures/, supplementary/, docs/, configs/ and
+environment/, and the data files (not the scripts) in provenance/, are licensed under
+the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Xavier Font Aragonès and Miguel A. González Ballester.
+
+Third-party material
+--------------------
+figures/assets/samples/ contains 42 MedMNIST v2 training images (28x28, CC BY 4.0):
+the unmodified images (*_native.png) and their Rec. 709 luminance conversions
+(*_gray.png, *_gray.npy, *_examples.npz). Credit: Yang J. et al., MedMNIST v2,
+Scientific Data 10, 41 (2023), doi:10.1038/s41597-022-01721-8, data archive
+doi:10.5281/zenodo.10519652, and the source datasets in data/medmnist_sources.bib.
+The MedMNIST archives themselves are not redistributed here.
+
+data/medmnist_info.json is transcribed from medmnist/info.py of the MedMNIST code
+(https://github.com/MedMNIST/MedMNIST), which is licensed under the Apache License 2.0.
+data/medmnist_sources.bib reproduces the citation list published by the MedMNIST team.

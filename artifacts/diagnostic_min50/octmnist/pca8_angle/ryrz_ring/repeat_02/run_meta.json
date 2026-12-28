@@ -1,0 +1,19 @@
+{
+  "ansatz": "ryrz_ring",
+  "config_hash": "c2679768a9a03382a0e17c85cb3f6018329cac2a839b41181130481ea67c4a5e",
+  "dataset": "octmnist",
+  "input_kind": "angle",
+  "layers": 3,
+  "manifest_sha256": "71ad5ddefed47c3254a28da4960244f72004e7f02e846d32bc53b196372914e0",
+  "n_classes": 4,
+  "n_qubits": 8,
+  "parameter_counts": {
+    "classical_head_trainable": 20,
+    "quantum_trainable": 48,
+    "total_trainable": 68
+  },
+  "repeat": 2,
+  "representation": "pca8_angle",
+  "seed": 3816334973,
+  "test_was_accessed": true
+}

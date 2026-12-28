@@ -1,0 +1,19 @@
+{
+  "ansatz": "ryrz_ring",
+  "config_hash": "c2679768a9a03382a0e17c85cb3f6018329cac2a839b41181130481ea67c4a5e",
+  "dataset": "pathmnist",
+  "input_kind": "state",
+  "layers": 6,
+  "manifest_sha256": "b8c70acce4e2cd3203a8273941a67a2daf846656405ad5dd702675e4c2542fdc",
+  "n_classes": 9,
+  "n_qubits": 4,
+  "parameter_counts": {
+    "classical_head_trainable": 45,
+    "quantum_trainable": 48,
+    "total_trainable": 93
+  },
+  "repeat": 3,
+  "representation": "pca16_amp",
+  "seed": 2325799204,
+  "test_was_accessed": true
+}

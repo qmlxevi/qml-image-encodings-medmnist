@@ -1,0 +1,6 @@
+method,n_qubits,layers,circuit_params,readout,prep_cnot,ansatz_cnot,total_cnot
+pca16_amp,4,6,48,4/4,14,24,38
+pca32_amp,5,5,50,4/5,30,25,55
+pca8_angle,8,3,48,4/8,0,24,24
+qpie,10,2,40,4/10,1022,20,1042
+frqi,11,2,44,4/11,1024,22,1046

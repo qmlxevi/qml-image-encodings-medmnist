@@ -1,0 +1,19 @@
+{
+  "ansatz": "ryrz_ring",
+  "config_hash": "c2679768a9a03382a0e17c85cb3f6018329cac2a839b41181130481ea67c4a5e",
+  "dataset": "organamnist",
+  "input_kind": "state",
+  "layers": 2,
+  "manifest_sha256": "f7dbd5d02e01c633be341edeee6594d9a949f9671d72ec4b459daec5b017fa0a",
+  "n_classes": 11,
+  "n_qubits": 11,
+  "parameter_counts": {
+    "classical_head_trainable": 55,
+    "quantum_trainable": 44,
+    "total_trainable": 99
+  },
+  "repeat": 4,
+  "representation": "frqi",
+  "seed": 750148459,
+  "test_was_accessed": true
+}

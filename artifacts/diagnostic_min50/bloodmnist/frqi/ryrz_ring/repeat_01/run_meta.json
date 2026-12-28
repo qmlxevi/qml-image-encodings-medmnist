@@ -1,0 +1,19 @@
+{
+  "ansatz": "ryrz_ring",
+  "config_hash": "c2679768a9a03382a0e17c85cb3f6018329cac2a839b41181130481ea67c4a5e",
+  "dataset": "bloodmnist",
+  "input_kind": "state",
+  "layers": 2,
+  "manifest_sha256": "83a79d724aeaa5d553f3e70837a86ee3421d74b802d1d252b23a428e4f25432f",
+  "n_classes": 8,
+  "n_qubits": 11,
+  "parameter_counts": {
+    "classical_head_trainable": 40,
+    "quantum_trainable": 44,
+    "total_trainable": 84
+  },
+  "repeat": 1,
+  "representation": "frqi",
+  "seed": 1798184478,
+  "test_was_accessed": true
+}

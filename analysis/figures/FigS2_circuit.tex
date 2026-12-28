@@ -1,0 +1,73 @@
+% Exact five-qubit PCA32-amplitude circuit. Natural size: 130.8 x 60 mm.
+% Compile with pdflatex; no quantikz dependency. All ordinary labels >= 8 pt.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{253547}
+\definecolor{muted}{HTML}{526473}
+\definecolor{layerfill}{HTML}{F1F6FA}
+\definecolor{layeredge}{HTML}{829BAE}
+\definecolor{prepfill}{HTML}{E8EDF2}
+\definecolor{readfill}{HTML}{E7F3F1}
+\definecolor{readedge}{HTML}{39766F}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\fontsize{8}{9}\selectfont,
+ text=ink,line cap=round,line join=round,
+ wire/.style={draw=ink,line width=.55pt},
+ gate/.style={draw=layeredge,fill=white,line width=.6pt,
+ minimum width=13.1mm,minimum height=5.5mm,inner sep=0pt},
+ readout/.style={draw=readedge,fill=readfill,line width=.65pt,
+ rounded corners=.8mm,minimum width=13.4mm,minimum height=5.5mm,inner sep=0pt},
+ >={Latex[length=1.55mm,width=1.15mm]}]
+\path[use as bounding box] (0,0) rectangle (130.8,60);
+\node[anchor=west,font=\sffamily\bfseries\fontsize{8.5}{9.5}\selectfont]
+ at (1,57.2) {PCA32-amplitude example};
+\node[anchor=east,text=muted] at (129.8,57.2) {$n=5$ qubits};
+\draw[->,draw=muted,line width=.45pt] (74,55) -- (99,55);
+\node[anchor=east,text=muted] at (72.5,55) {time};
+\node at (23.2,50) {State preparation};
+\node at (66.8,50) {Variational layer, repeated $L=5$};
+\node at (116.2,50) {$Z$ readout};
+\draw[draw=layeredge,fill=layerfill,line width=.55pt,
+ dash pattern=on 1.4mm off .8mm,rounded corners=1mm]
+ (32,6.4) rectangle (102.2,46.7);
+\foreach \q/\yy in {0/43,1/35,2/27,3/19,4/11}{
+ \node[anchor=west] at (1,\yy) {$q_{\q}:\lvert0\rangle$};
+ \draw[wire] (13.2,\yy) -- (104.3,\yy);
+}
+\draw[draw=layeredge,fill=prepfill,line width=.65pt,rounded corners=.9mm]
+ (16.4,7.2) rectangle (30,46.7);
+\node at (23.2,27) {$S_m(x)$};
+\foreach \q/\yy in {0/43,1/35,2/27,3/19,4/11}{
+ \node[gate] at (40,\yy) {$R_Y(\alpha_{\ell\q})$};
+ \node[gate] at (55.2,\yy) {$R_Z(\beta_{\ell\q})$};
+}
+\newcommand{\cnot}[3]{%
+ \draw[wire] (#1,#2) -- (#1,#3);
+ \fill[ink] (#1,#2) circle[radius=.82mm];
+ \draw[draw=ink,fill=white,line width=.6pt] (#1,#3) circle[radius=1.55mm];
+ \draw[wire] (#1-1.55,#3) -- (#1+1.55,#3);
+ \draw[wire] (#1,#3-1.55) -- (#1,#3+1.55);
+}
+% Five distinct operations, ordered left to right; no bundled wire.
+\cnot{68.8}{43}{35}
+\cnot{76}{35}{27}
+\cnot{83.2}{27}{19}
+\cnot{90.4}{19}{11}
+\cnot{97.6}{11}{43}
+\foreach \q/\yy in {0/43,1/35,2/27,3/19}{
+ \node[readout] at (111,\yy) {$\langle Z_{\q}\rangle$};
+ \draw[->,draw=readedge,line width=.55pt] (117.8,\yy) -- (122.4,\yy);
+ \node[anchor=west] at (123,\yy) {$e_{\q}$};
+}
+\node[anchor=west,align=left,text=muted] at (105.2,11)
+ {Unmeasured\\[-.2mm]traced out};
+\node[anchor=west,text=muted] at (1,2.6)
+ {Four-component readout: $e=(e_0,e_1,e_2,e_3)$};
+\node[anchor=east,text=muted] at (129.8,2.6)
+ {50 trainable circuit parameters};
+\end{tikzpicture}
+\end{document}

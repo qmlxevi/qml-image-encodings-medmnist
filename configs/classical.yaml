@@ -1,0 +1,26 @@
+monitor: macro_auc
+
+raw784_logreg:
+  C:
+    - 0.01
+    - 0.1
+    - 1.0
+    - 10.0
+
+raw784_rbf_svm:
+  C:
+    - 0.1
+    - 1.0
+    - 10.0
+  gamma:
+    - scale
+    - 0.001
+    - 0.01
+
+pca32_logreg:
+  n_components: 32
+  C:
+    - 0.01
+    - 0.1
+    - 1.0
+    - 10.0

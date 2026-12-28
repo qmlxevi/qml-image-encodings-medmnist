@@ -1,0 +1,21 @@
+# Keep every file byte-for-byte as committed.
+#
+# The SHA-256 values in artifacts/protocol_freeze.json and in CHECKSUMS.sha256 are computed over
+# the exact bytes of the frozen files, and several of them (the six manifests, most run outputs,
+# some configs) have Windows (CRLF) line endings. Git for Windows converts line endings by default
+# (core.autocrlf=true); without the rule below that conversion would change those bytes and break
+# every freeze check on GitHub, on Zenodo and in CI. "-text" switches end-of-line conversion off.
+* -text
+
+# Binary formats (no diffs, no merges)
+*.npz     binary
+*.npy     binary
+*.pt      binary
+*.joblib  binary
+*.png     binary
+*.pdf     binary
+
+# Keep GitHub's language statistics and diffs focused on the code
+artifacts/**                linguist-generated
+results/**                  linguist-generated
+supplementary/tables/*.tex  linguist-generated

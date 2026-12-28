@@ -1,0 +1,6 @@
+{
+  "accuracy": 0.832,
+  "balanced_accuracy": 0.832,
+  "macro_auc": 0.921408,
+  "macro_f1": 0.8298658370600818
+}

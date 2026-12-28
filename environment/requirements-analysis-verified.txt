@@ -1,0 +1,13 @@
+# Exact analysis environment in which the release was verified (Python 3.13, Linux, CPU).
+# With these versions, analysis/collect_results.py, analysis/interpretability.py and
+# analysis/make_si_tables.py rebuild results/ and supplementary/tables/ byte-identically, and
+# analysis/make_figures.py rebuilds every figure byte-identically (PNG and PDF).
+# The continuous-integration job "verify-release" uses this file.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+joblib==1.6.0
+pytest==9.1.1

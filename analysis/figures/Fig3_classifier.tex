@@ -1,0 +1,83 @@
+% Shared variational classifier schematic (Fig. 3, IJCARS V2 with V3 figure set; sans-serif to match).
+% Build as a separate figure file:  pdflatex Fig3_classifier.tex
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{decorations.pathreplacing,calc}
+\definecolor{navy}{HTML}{223F53}
+\definecolor{teal}{HTML}{287971}
+\definecolor{light}{HTML}{EFF4F7}
+\definecolor{sand}{HTML}{F6EEDC}
+\definecolor{rust}{HTML}{9A5B13}
+\definecolor{wire}{HTML}{8A949C}
+\begin{document}
+\sansmath
+\begin{tikzpicture}[font=\small,x=0.86cm,y=0.9cm,
+  gate/.style={draw=navy,fill=white,minimum width=0.62cm,minimum height=0.46cm,inner sep=0pt,font=\footnotesize},
+  ctrl/.style={circle,fill=navy,inner sep=0pt,minimum size=4pt},
+  targ/.style={circle,draw=navy,inner sep=0pt,minimum size=8pt,path picture={
+     \draw[navy] (path picture bounding box.north)--(path picture bounding box.south)
+                 (path picture bounding box.west)--(path picture bounding box.east);}},
+  meas/.style={draw=navy,fill=light,minimum width=0.62cm,minimum height=0.46cm,inner sep=0pt,font=\footnotesize}]
+
+% wire coordinates
+\def\yA{0}\def\yB{-0.8}\def\yC{-1.6}\def\yD{-2.4}\def\yE{-3.2}\def\yF{-4.0}
+
+% wires
+\foreach \y/\e in {\yA/12.75,\yB/12.75,\yC/12.75,\yD/12.75,\yF/11.85}{\draw[wire,thin] (0,\y)--(\e,\y);}
+\node[left] at (0,\yA) {$q_0$};
+\node[left] at (0,\yB) {$q_1$};
+\node[left] at (0,\yC) {$q_2$};
+\node[left] at (0,\yD) {$q_3$};
+\node[left] at (0,\yE+0.08) {$\vdots$};
+\node[left] at (0,\yF) {$q_{n-1}$};
+\node at (3.45,\yE+0.08) {$\vdots$};
+\node at (11.55,\yE+0.08) {$\vdots$};
+
+% data-dependent preparation: one block over the whole register
+\node[draw=rust,fill=sand,rounded corners=2pt,minimum width=1.2cm,minimum height=4.1cm,align=center]
+  (S) at (1.05,-2.0) {$S(x)$\\[4pt]\footnotesize whole\\[-1pt]\footnotesize register};
+\node[font=\footnotesize,text=rust,align=center] at (1.05,0.85) {preparation\\[-1pt]Table~2};
+
+% one variational layer (dashed), repeated L times
+\draw[teal,dashed,rounded corners=3pt,thick] (2.25,0.55) rectangle (10.75,-4.5);
+\draw[decorate,decoration={brace,amplitude=5pt},thick,teal] (2.25,0.72)--(10.75,0.72)
+  node[midway,above=6pt,text=teal] {one layer, repeated $L=\lfloor 25/n\rfloor$ times};
+\node[font=\footnotesize,text=teal] at (6.5,-4.85) {$2n$ trainable angles and $n$ CNOTs per layer $\;\Rightarrow\; P_{\mathrm q}=2nL$};
+
+% local rotations: R_Y then R_Z (time runs left to right)
+\foreach \y in {\yA,\yB,\yC,\yD,\yF}{
+  \node[gate] at (3.0,\y) {$R_Y$};
+  \node[gate] at (3.9,\y) {$R_Z$};}
+
+% ordered nearest-neighbour CNOT ring: 0->1, 1->2, 2->3, 3->..., ...->n-1, then n-1->0
+\draw[navy] (5.0,\yA)--(5.0,\yB);  \node[ctrl] at (5.0,\yA) {}; \node[targ] at (5.0,\yB) {};
+\draw[navy] (5.75,\yB)--(5.75,\yC); \node[ctrl] at (5.75,\yB) {}; \node[targ] at (5.75,\yC) {};
+\draw[navy] (6.5,\yC)--(6.5,\yD);  \node[ctrl] at (6.5,\yC) {}; \node[targ] at (6.5,\yD) {};
+\draw[navy,dashed] (7.25,\yD)--(7.25,\yE+0.25); \node[ctrl] at (7.25,\yD) {};
+\draw[navy,dashed] (8.0,\yE-0.1)--(8.0,\yF); \node[targ] at (8.0,\yF) {};
+% closing CNOT of the ring, highlighted
+\draw[teal,very thick] (9.1,\yF)--(9.1,\yA);
+\node[circle,fill=teal,inner sep=0pt,minimum size=5pt] at (9.1,\yF) {};
+\node[circle,draw=teal,very thick,fill=white,inner sep=0pt,minimum size=9pt,path picture={
+     \draw[teal,very thick] (path picture bounding box.north)--(path picture bounding box.south)
+                 (path picture bounding box.west)--(path picture bounding box.east);}] at (9.1,\yA) {};
+\node[font=\footnotesize,text=teal,align=left,anchor=west] at (9.42,\yE+0.02) {ring\\[-2pt]closes\\[-2pt]$q_{n-1}\!\to\! q_0$};
+
+% measurement of four wires only
+\foreach \y/\w in {\yA/0,\yB/1,\yC/2,\yD/3}{\node[meas] at (11.55,\y) {$Z$};}
+\node[font=\footnotesize,text=wire,align=left,anchor=west] at (11.9,\yF) {not measured\\[-1pt]when $n>4$};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror},thick,navy] (12.9,\yD-0.25)--(12.9,\yA+0.25);
+\node[align=left,anchor=west] (e) at (13.15,-1.2) {$e(x)\in[-1,1]^4$};
+\node[draw=navy,fill=light,rounded corners=2pt,align=center,anchor=north,font=\footnotesize]
+  (head) at ($(e.south)+(0,-0.45)$) {linear head\\[1pt]$\ell=He(x)+b$\\[1pt]$C$ class logits};
+\draw[->,navy,thick] (e.south)--(head.north);
+
+% FRQI note under the last wire
+\node[font=\footnotesize,text=rust,anchor=north west,align=left] at (0.3,-5.15)
+  {FRQI: $q_0,\dots,q_9$ hold position and $q_{10}=q_{n-1}$ is the colour qubit,\\so the closing CNOT links intensity to readout wire $q_0$.};
+\end{tikzpicture}
+\end{document}

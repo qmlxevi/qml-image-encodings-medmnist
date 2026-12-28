@@ -1,0 +1,22 @@
+# Full pipeline: re-run development, freeze checks and the locked test from scratch (scripts/00-10).
+# For checking the released numbers only, requirements-analysis.txt is enough (no PennyLane, no PyTorch).
+#
+# Recorded for the original run (manuscript Sect. 2.5): PennyLane and pennylane-lightning 0.45.x,
+# medmnist 3.0.2, CPU only. The exact versions of PyTorch, NumPy and scikit-learn on the original
+# workstation were not recorded; see docs/reproduce.md and environment/.
+#
+# On Linux, install the CPU build of PyTorch first, otherwise pip pulls the large CUDA build:
+#     pip install torch --index-url https://download.pytorch.org/whl/cpu
+#     pip install -r requirements.txt
+pennylane==0.45.*
+pennylane-lightning==0.45.*
+torch>=2.2
+medmnist==3.0.2
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+joblib>=1.4
+PyYAML>=6.0
+matplotlib>=3.9
+pytest>=8
