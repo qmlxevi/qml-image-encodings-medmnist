@@ -3,7 +3,7 @@
 # Quantum image representations for biomedical classification
 
 [![verify](https://github.com/qmlxevi/qml-image-encodings-medmnist/actions/workflows/tests.yml/badge.svg)](https://github.com/qmlxevi/qml-image-encodings-medmnist/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25753116.svg)](https://doi.org/10.5281/zenodo.25753116)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/results-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 
@@ -115,7 +115,7 @@ File timestamps are not cryptographic evidence; the hashes recorded in every run
 
 ## Citation
 
-Please cite the article and this archive (concept DOI [10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX), which always resolves to the latest version; each release also has its own version DOI). GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff). Please also cite MedMNIST v2 (Yang et al., *Scientific Data* 10, 41, 2023) and the source datasets listed in [`data/medmnist_sources.bib`](data/medmnist_sources.bib).
+Please cite the article and this archive (concept DOI [10.5281/zenodo.25753116](https://doi.org/10.5281/zenodo.25753116), which always resolves to the latest version; each release also has its own version DOI). GitHub's "Cite this repository" button uses [`CITATION.cff`](CITATION.cff). Please also cite MedMNIST v2 (Yang et al., *Scientific Data* 10, 41, 2023) and the source datasets listed in [`data/medmnist_sources.bib`](data/medmnist_sources.bib).
 
 ## Licences
 

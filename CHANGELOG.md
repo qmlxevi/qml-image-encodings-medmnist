@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes to this archive. Version numbers follow the GitHub releases archived on Zenodo; the concept DOI [10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX) always resolves to the latest version.
+All notable changes to this archive. Version numbers follow the GitHub releases archived on Zenodo; the concept DOI [10.5281/zenodo.25753116](https://doi.org/10.5281/zenodo.25753116) always resolves to the latest version.
 
 **Frozen evidence never changes between versions.** The files under `artifacts/` (manifests, protocol freeze, checkpoints, per-image predictions) are byte-identical in every release and are listed in `CHECKSUMS.sha256`; analyses added later go to new folders.
+
+## v1.0.1 – Zenodo identifiers (submitted version)
+
+Identifiers only. Code, frozen outputs and results are unchanged: every file listed in `CHECKSUMS.sha256` is identical to v1.0.0 (version DOI [10.5281/zenodo.25753117](https://doi.org/10.5281/zenodo.25753117)).
+
+* The Zenodo concept DOI [10.5281/zenodo.25753116](https://doi.org/10.5281/zenodo.25753116) is filled in: README badge and Citation section, `CITATION.cff` (`doi`, `version`, `date-released`), this changelog, and the Supplementary Information, recompiled: the repository URL and DOI on its first page are its only change (the v1.0.0 PDF still showed the placeholder `OWNER` in the GitHub URL).
+* `tools/set_release_identifiers.py` keeps each file's line endings (run on Windows it had converted LF files to CRLF).
+* `docs/release_checklist.md`: the manuscript names the release whose Supplementary Information is submitted (v1.0.1).
 
 ## v1.0.0 – submitted version (IJCARS, CARS 2027)
 

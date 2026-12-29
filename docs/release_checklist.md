@@ -43,7 +43,7 @@ For the authors. The goal: a public GitHub repository and a Zenodo archive with 
    git commit -am "Add Zenodo DOI" && git push
    ```
    No new release is needed for the paper, because the concept DOI already resolves to v1.0.0. If you want the archived copy itself to show the DOI in its README and SI, publish `v1.0.1` (a metadata-only release).
-2. In the manuscript, replace `OWNER` and `XXXXXXX` in the Data availability and Code availability statements, and write `release v1.0.0` consistently.
+2. In the manuscript, replace `OWNER` and `XXXXXXX` in the Data availability and Code availability statements, and name the release whose Supplementary Information you submit (here `release v1.0.1`) consistently.
 3. Upload `supplementary/Supplementary_Information.pdf` with the submission as electronic supplementary material and cite it in the text as *Online Resource 1*.
 
 ## E. During peer review

@@ -39,22 +39,22 @@ def main() -> None:
         p = ROOT / rel
         if not p.exists():
             continue
-        text = p.read_text(encoding="utf-8")
+        text = p.read_bytes().decode("utf-8")      # keep each file's line endings (CRLF or LF) unchanged
         new = text.replace("github.com/OWNER/", f"github.com/{a.owner}/")
         if a.concept_doi:
             new = new.replace("10.5281/zenodo.XXXXXXX", a.concept_doi)
         if rel == "CITATION.cff":
-            new = re.sub(r"^date-released: .*$", f"date-released: {a.release_date}", new, flags=re.M)
+            new = re.sub(r"^date-released: [^\r\n]*", f"date-released: {a.release_date}", new, flags=re.M)
             if a.concept_doi:
-                new = re.sub(r"^# doi: .*$", f'doi: "{a.concept_doi}"', new, flags=re.M)
+                new = re.sub(r"^# doi: [^\r\n]*", f'doi: "{a.concept_doi}"', new, flags=re.M)
         if new != text:
             n = sum(1 for x, y in zip(text.splitlines(), new.splitlines()) if x != y)
             print(f"{'would update' if a.dry_run else 'updated'} {rel} ({n} lines)")
             if not a.dry_run:
-                p.write_text(new, encoding="utf-8")
+                p.write_bytes(new.encode("utf-8"))
     left = [rel for rel in FILES if (ROOT / rel).exists() and
-            ("OWNER/" in (ROOT / rel).read_text(encoding="utf-8") or
-             "zenodo.XXXXXXX" in (ROOT / rel).read_text(encoding="utf-8"))]
+            ("OWNER/" in (ROOT / rel).read_bytes().decode("utf-8") or
+             "zenodo.XXXXXXX" in (ROOT / rel).read_bytes().decode("utf-8"))]
     if left and not a.dry_run:
         print("placeholders still present (expected until the concept DOI is known):", ", ".join(left))
     if not a.dry_run:
