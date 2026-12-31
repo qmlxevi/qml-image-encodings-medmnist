@@ -5,11 +5,13 @@
   "creators": [
     {
       "name": "Font Aragonès, Xavier",
-      "affiliation": "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; TecnoCampus Mataró-Maresme"
+      "affiliation": "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; TecnoCampus Mataró-Maresme",
+      "orcid": "0000-0002-3758-7701"
     },
     {
       "name": "González Ballester, Miguel A.",
-      "affiliation": "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; Barcelona Supercomputing Center; ICREA"
+      "affiliation": "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; Barcelona Supercomputing Center; ICREA",
+      "orcid": "0000-0002-9227-6826"
     }
   ],
   "license": "mit",

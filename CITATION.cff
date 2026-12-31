@@ -18,12 +18,12 @@ authors:
     given-names: "Xavier"
     affiliation: "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; TecnoCampus Mataró-Maresme"
     email: "font@tecnocampus.cat"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0000-0002-3758-7701"
   - family-names: "González Ballester"
     given-names: "Miguel A."
     affiliation: "BCN MedTech, Department of Engineering, Universitat Pompeu Fabra; Barcelona Supercomputing Center; ICREA"
     email: "ma.gonzalez@upf.edu"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0000-0002-9227-6826"
 keywords:
   - quantum machine learning
   - quantum image representation

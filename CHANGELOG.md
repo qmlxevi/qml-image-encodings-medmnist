@@ -6,7 +6,9 @@ All notable changes to this archive. Version numbers follow the GitHub releases 
 
 ## Unreleased
 
-* Funding: the ERC Synergy Grant Zee-Zoom-Zap (grant agreement no. 101224844) is added to the README (new Funding section) and to the notes in `.zenodo.json`, as in the manuscript. Code, frozen outputs and results are unchanged.
+* Funding: the ERC Synergy Grant Zee-Zoom-Zap (grant agreement no. 101224844) is added to the README (new Funding section) and to the notes in `.zenodo.json`, as in the manuscript.
+* ORCIDs of both authors in `CITATION.cff` and `.zenodo.json`.
+* Code, frozen outputs and results are unchanged.
 
 ## v1.0.1 – Zenodo identifiers (submitted version)
 
