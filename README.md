@@ -131,6 +131,10 @@ Please cite the article and this archive (concept DOI [10.5281/zenodo.25753116](
 - **Miguel A. González Ballester** — BCN MedTech, Department of Engineering, Universitat Pompeu
   Fabra; Barcelona Supercomputing Center; ICREA, Barcelona, Spain · ma.gonzalez@upf.edu
 
+## Funding
+
+This work is part of the María de Maeztu Units of Excellence Programme (CEX2021-001195-M), funded by MICIU/AEI/10.13039/501100011033. It is also supported by ERC Synergy Grant Zee-Zoom-Zap (grant agreement no. 101224844). Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.
+
 ## How this repository was prepared
 
 The experiment code in `src/` and `scripts/` is unchanged from the run that produced the results. The analysis layer, figures, tests, tools and documentation were written afterwards with help from a large language model (Claude, Anthropic); the authors checked them against the frozen outputs. `collect_results.py` reproduces the pipeline's own summaries before writing anything, and `tests/test_paper_values.py` compares the numbers printed in the manuscript with the rebuilt values.

@@ -4,6 +4,10 @@ All notable changes to this archive. Version numbers follow the GitHub releases 
 
 **Frozen evidence never changes between versions.** The files under `artifacts/` (manifests, protocol freeze, checkpoints, per-image predictions) are byte-identical in every release and are listed in `CHECKSUMS.sha256`; analyses added later go to new folders.
 
+## Unreleased
+
+* Funding: the ERC Synergy Grant Zee-Zoom-Zap (grant agreement no. 101224844) is added to the README (new Funding section) and to the notes in `.zenodo.json`, as in the manuscript. Code, frozen outputs and results are unchanged.
+
 ## v1.0.1 – Zenodo identifiers (submitted version)
 
 Identifiers only. Code, frozen outputs and results are unchanged: every file listed in `CHECKSUMS.sha256` is identical to v1.0.0 (version DOI [10.5281/zenodo.25753117](https://doi.org/10.5281/zenodo.25753117)).
